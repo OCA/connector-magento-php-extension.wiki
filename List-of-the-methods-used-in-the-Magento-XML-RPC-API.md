@@ -138,7 +138,7 @@ Improvements:
 * `search` method needed on products, addresses, customer groups
 * the existing search method has to be corrected,
   because it loads the full data of the records to only keep the ids.
-  We want only the ids so we shouldn't load the full data
+  We want only the ids so we shouldn't load the full data (same behaviour than `list` but returns only a list of ids)
 
 Other notes:
 
