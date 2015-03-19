@@ -60,7 +60,7 @@ List the methods used by the Odoo connector.
 --------|--------|-----------|---------|
 | ol_catalog_product | info | X | to rename, it adds 'bundle' information (or add the same behavior in the core method  |
 | catalog_product    | list | | should be replaced by `search` |
-| ol_catalog_product    | update | X | not used in the core magentoerpconnect but in extension. I don't know why the normal `catalog_product.update` is not used  |
+| ol_catalog_product | update | X | not used in the core magentoerpconnect but in extension. I don't know why the normal `catalog_product.update` is not used  |
 
 ## Inventory
 
@@ -107,9 +107,40 @@ List the methods used by the Odoo connector.
 | sales_order_shipment | getCarrier | | |
 
 
+# Required extension methods
+
+Summarize the methods of the extension that we need to keep.
+Since I don't know what is the best practice for new methods in the API
+between the prefixing or extend the core model, I won't impose the new
+names, but I think that it should either be, for instance,
+`odoo_catalog_category.xxx` either `catalog_category.xxx`.
+
+Existing methods (to rename in a consistent manner):
+
+* `ol_websites.list`
+* `ol_websites.info`
+* `ol_groups.list`
+* `ol_groups.info`
+* `ol_storeviews.list` (probably replaced by the core method `store.list`)
+* `ol_storeviews.info` (probably replaced by the core method `store.info`)
+* `ol_customer.search`
+* `ol_catalog_product.info`
+* `ol_catalog_product.update`
+* `oerp_cataloginventory_stock_item.update`
+* `oerp_catalog_category.search`
+* `sales_order.search` (without the limit and imported stuff)
+* `sales_order.get_parent`
+
+All the methods in the old extension that are not in this list can be
+dropped.
+
 Improvements:
 * `search` method needed on products, addresses, customer groups
-* the existing search method has to be corrected even if existing,
+* the existing search method has to be corrected,
   because it loads the full data of the records to only keep the ids.
   We want only the ids so we shouldn't load the full data
 
+Other notes:
+
+The old module adds an `imported` flag on sales orders, this is not
+needed anymore.
